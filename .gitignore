@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+
+# your recordings and what Kompressor made of them
+/input/
+/output/
+
+# build output (packaging/build.ps1)
+/dist/
+/packaging/build/
+
+# tools/make_icon.py <size>
+/assets/kompressor-preview.png
+
+# Windows download markers, as seen from WSL
+*:Zone.Identifier

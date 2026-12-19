@@ -1,0 +1,44 @@
+# Builds KompressorSetup-<version>.exe on Windows. Run it by hand from the Actions tab,
+# or push a tag like v1.0.0 to also attach the installer to a GitHub release.
+name: Windows installer
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Build the installer
+        shell: pwsh
+        run: ./packaging/build.ps1 -Python python
+
+      - name: Test the engine with the bundled FFmpeg
+        shell: pwsh
+        env:
+          KOMPRESSOR_NO_AUDIO: "1"
+        run: |
+          $env:PATH = "$PWD\packaging\build\ffmpeg\bin;$env:PATH"
+          packaging\build\venv\Scripts\python.exe -m unittest tests.test_engine
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: KompressorSetup
+          path: dist/KompressorSetup-*.exe
+
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v3
+        with:
+          files: dist/KompressorSetup-*.exe

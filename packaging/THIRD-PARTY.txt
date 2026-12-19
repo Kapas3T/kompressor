@@ -1,0 +1,14 @@
+Kompressor ships with the following third-party software, unmodified.
+
+FFmpeg (ffmpeg.exe, ffprobe.exe, ffplay.exe and their DLLs, in _internal\ffmpeg)
+  LGPL 2.1 or later; see _internal\ffmpeg\LICENSE.txt. Includes LAME (LGPL) and SDL (zlib licence).
+  Built by https://github.com/BtbN/FFmpeg-Builds; source code at https://ffmpeg.org/download.html
+  and https://github.com/BtbN/FFmpeg-Builds.
+
+Ubuntu Sans font (_internal\assets\fonts)
+  Copyright Canonical Ltd. Ubuntu Font Licence 1.0; see _internal\assets\fonts\LICENCE-UbuntuFont.txt.
+
+Python, with Tcl/Tk           PSF Licence / Tcl licence (BSD-style)   https://www.python.org
+NumPy                         BSD 3-Clause                            https://numpy.org
+Pillow                        MIT-CMU (HPND)                          https://python-pillow.org
+PyInstaller bootloader        GPL 2 with a bootloader exception       https://pyinstaller.org
